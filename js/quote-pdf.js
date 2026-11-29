@@ -20,15 +20,21 @@ const wrapped=(p,value,x,y,max=82,size=12,gap=18)=>{const words=String(value).sp
 {const p=pages[0];
  // Mascara o pequeno número impresso no modelo sem deslocar o nome do cliente.
  box(p,198,13,18,20,cream);
- // Mantém a faixa branca original, substituindo apenas o texto genérico pelo título do orçamento.
- box(p,45,464,218,32,white);
+ // Cobre toda a faixa onde está impresso o rótulo original no PDF.
+ // O título é desenhado por cima, maior e centralizado visualmente na faixa.
+ box(p,45,452,220,62,white);
  const titleWords=quoteTitle.split(/\s+/),titleLines=[];
  let titleLine="";
- for(const word of titleWords){const next=titleLine?titleLine+" "+word:word;if(next.length>31&&titleLine){titleLines.push(titleLine);titleLine=word}else titleLine=next}
+ for(const word of titleWords){const next=titleLine?titleLine+" "+word:word;if(next.length>25&&titleLine){titleLines.push(titleLine);titleLine=word}else titleLine=next}
  if(titleLine)titleLines.push(titleLine);
- if(titleLines.length>2){titleLines[1]=titleLines.slice(1).join(" ");titleLines.length=2;if(titleLines[1].length>31)titleLines[1]=titleLines[1].slice(0,28).trimEnd()+"…"}
- draw(p,titleLines[0]||"Orçamento",54,titleLines.length>1?469:475,titleLines.length>1?9:10,{bold:true,maxWidth:205});
- if(titleLines[1])draw(p,titleLines[1],54,482,9,{bold:true,maxWidth:205});
+ if(titleLines.length>2){titleLines[1]=titleLines.slice(1).join(" ");titleLines.length=2;if(titleLines[1].length>28)titleLines[1]=titleLines[1].slice(0,25).trimEnd()+"…"}
+ if(titleLines.length>1){
+   draw(p,titleLines[0],54,472,11,{bold:true,maxWidth:205});
+   draw(p,titleLines[1],54,487,11,{bold:true,maxWidth:205});
+ }else{
+   const titleWidth=bold.widthOfTextAtSize(titleLines[0]||"Orçamento",12);
+   draw(p,titleLines[0]||"Orçamento",Math.max(54,54+(205-titleWidth)/2),479,12,{bold:true,maxWidth:205});
+ }
  box(p,275,0,493,45,cream);draw(p,customer,385,11,14,{bold:true,maxWidth:340});
  box(p,275,895,195,78,cream);draw(p,dateText,290,925,12,{bold:true})}
 {const p=pages[1];
