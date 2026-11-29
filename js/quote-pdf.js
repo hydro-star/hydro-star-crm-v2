@@ -19,20 +19,20 @@ const line=(p,x1,y1,x2,y2,thickness=.6,color=dark)=>{const s=p.getSize(),k=s.wid
 const wrapped=(p,value,x,y,max=82,size=12,gap=18)=>{const words=String(value).split(/\s+/),lines=[];let lineText="";for(const word of words){const next=lineText?lineText+" "+word:word;if(next.length>max&&lineText){lines.push(lineText);lineText=word}else lineText=next}if(lineText)lines.push(lineText);if(lines.length>36)throw new Error("A especificação não cabe na página 2. Reduza o texto.");lines.forEach((t,i)=>draw(p,t,x,y+i*gap,size,{maxWidth:650}));};
 {const p=pages[0];
  // O modelo atualizado já não contém o número solto; não aplicamos cobertura nessa região.
- // Cobre toda a faixa onde está impresso o rótulo original no PDF.
- // O título é desenhado por cima, maior e centralizado visualmente na faixa.
- box(p,45,452,220,62,white);
+ // Cobre somente a área do rótulo antigo, sem avançar sobre a chamada logo abaixo.
+ // A própria arte original mantém o restante da faixa branca intacto.
+ box(p,45,452,220,43,white);
  const titleWords=quoteTitle.split(/\s+/),titleLines=[];
  let titleLine="";
  for(const word of titleWords){const next=titleLine?titleLine+" "+word:word;if(next.length>25&&titleLine){titleLines.push(titleLine);titleLine=word}else titleLine=next}
  if(titleLine)titleLines.push(titleLine);
  if(titleLines.length>2){titleLines[1]=titleLines.slice(1).join(" ");titleLines.length=2;if(titleLines[1].length>28)titleLines[1]=titleLines[1].slice(0,25).trimEnd()+"…"}
  if(titleLines.length>1){
-   draw(p,titleLines[0],54,472,11,{bold:true,maxWidth:205});
-   draw(p,titleLines[1],54,487,11,{bold:true,maxWidth:205});
+   draw(p,titleLines[0],54,457,10,{bold:true,maxWidth:205});
+   draw(p,titleLines[1],54,470,10,{bold:true,maxWidth:205});
  }else{
    const titleWidth=bold.widthOfTextAtSize(titleLines[0]||"Orçamento",12);
-   draw(p,titleLines[0]||"Orçamento",Math.max(54,54+(205-titleWidth)/2),479,12,{bold:true,maxWidth:205});
+   draw(p,titleLines[0]||"Orçamento",Math.max(54,54+(205-titleWidth)/2),462,12,{bold:true,maxWidth:205});
  }
  box(p,275,0,493,45,cream);draw(p,customer,385,11,14,{bold:true,maxWidth:340});
  box(p,275,895,195,78,cream);draw(p,dateText,290,925,12,{bold:true})}
