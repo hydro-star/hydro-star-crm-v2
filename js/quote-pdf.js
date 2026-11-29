@@ -18,8 +18,7 @@ const draw=(p,value,x,y,size=12,opt={})=>{const s=p.getSize(),k=s.width/768;p.dr
 const line=(p,x1,y1,x2,y2,thickness=.6,color=dark)=>{const s=p.getSize(),k=s.width/768;p.drawLine({start:{x:x1*k,y:s.height-y1*k},end:{x:x2*k,y:s.height-y2*k},thickness,color})};
 const wrapped=(p,value,x,y,max=82,size=12,gap=18)=>{const words=String(value).split(/\s+/),lines=[];let lineText="";for(const word of words){const next=lineText?lineText+" "+word:word;if(next.length>max&&lineText){lines.push(lineText);lineText=word}else lineText=next}if(lineText)lines.push(lineText);if(lines.length>36)throw new Error("A especificação não cabe na página 2. Reduza o texto.");lines.forEach((t,i)=>draw(p,t,x,y+i*gap,size,{maxWidth:650}));};
 {const p=pages[0];
- // Mascara o pequeno número impresso no modelo sem deslocar o nome do cliente.
- box(p,198,13,18,20,cream);
+ // O modelo atualizado já não contém o número solto; não aplicamos cobertura nessa região.
  // Cobre toda a faixa onde está impresso o rótulo original no PDF.
  // O título é desenhado por cima, maior e centralizado visualmente na faixa.
  box(p,45,452,220,62,white);
